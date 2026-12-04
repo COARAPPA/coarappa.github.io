@@ -1,0 +1,664 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Johannes Hermges</title>
+<meta name="description" content="Drawings and projects by Johannes Hermges, mechatronics technician for refrigeration: practice pieces for apprentices from Autodesk Fusion, free to use under CC BY 4.0. Zeichnungen und Projekte von Johannes Hermges, Mechatroniker für Kältetechnik: Übungsstücke für Azubis aus Autodesk Fusion, frei nutzbar.">
+<style>
+@font-face { font-family: "Barlow"; src: url("fonts/barlow-400.woff") format("woff"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Barlow"; src: url("fonts/barlow-500.woff") format("woff"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Barlow Semi Condensed"; src: url("fonts/barlow-semicondensed-500.woff") format("woff"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Barlow Semi Condensed"; src: url("fonts/barlow-semicondensed-600.woff") format("woff"); font-weight: 600; font-style: normal; font-display: swap; }
+
+/* Schwarz auf Weiß wie eine Zeichnung. Blau nur für Fokus und Links beim Darüberfahren. */
+:root {
+  --paper: #ffffff; --ink: #000000; --graphite: #5e6266; --grid: #e3e5e7; --accent: #0057b8;
+  --sans: "Barlow", "Arial Narrow", Arial, "Liberation Sans", sans-serif;
+  --cond: "Barlow Semi Condensed", "Barlow", "Arial Narrow", Arial, sans-serif;
+  --mono: ui-monospace, "Cascadia Mono", Consolas, "Liberation Mono", monospace;
+  --gap: clamp(1.25rem, 2.5vw, 2.5rem);
+  --invert: none;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #121416; --ink: #eef0f1; --graphite: #a3a8ad; --grid: #2a2e32; --accent: #5aa2ff;
+    --invert: invert(0.9) contrast(1.05); color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #121416; --ink: #eef0f1; --graphite: #a3a8ad; --grid: #2a2e32; --accent: #5aa2ff;
+  --invert: invert(0.9) contrast(1.05); color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font-family: var(--sans); font-size: 1.0625rem; line-height: 1.55;
+  font-variant-numeric: lining-nums; text-rendering: optimizeLegibility;
+}
+h1, h2, h3, h4, p, ul, dl, dd, figure { margin: 0; }
+ul { padding: 0; list-style: none; }
+sub { font-size: 0.72em; line-height: 0; vertical-align: -0.22em; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.22em; }
+a:hover { text-decoration-thickness: 2px; color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.page { max-width: 78rem; margin: 0 auto; padding: 0 max(1rem, env(safe-area-inset-right, 0px)) 3rem max(1rem, env(safe-area-inset-left, 0px)); }
+@media (min-width: 48rem) { .page { padding-inline: 2.5rem; } }
+
+/* Kopfzeile */
+.top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.75rem 2rem; padding-block: 1.25rem; }
+.top nav { display: flex; flex-wrap: wrap; gap: 0.35rem 1.5rem; font-size: 0.9375rem; font-weight: 500; }
+.top nav a { text-decoration: none; }
+.top nav a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+.lang { display: flex; gap: 1rem; }
+.lang button {
+  font: inherit; font-family: var(--sans); font-size: 0.9375rem; font-weight: 500; color: var(--graphite);
+  background: none; border: 0; padding: 0 0 2px; cursor: pointer; border-bottom: 2px solid transparent;
+}
+.lang button:hover { color: var(--ink); }
+.lang button[aria-pressed="true"] { color: var(--ink); border-bottom-color: var(--ink); }
+
+/* Zeichnungsblatt: Rahmen, Papierfläche, im Dunkelmodus invertiert */
+.plate { border: 1px solid var(--grid); background: var(--paper); padding: clamp(0.75rem, 2vw, 1.5rem); }
+.plate img { display: block; width: 100%; height: auto; filter: var(--invert); }
+.plates .plate { display: grid; grid-template-rows: minmax(0, 1fr) auto; height: 100%; }
+.plates .plate img { width: auto; max-width: 100%; max-height: 24rem; margin-inline: auto; align-self: center; }
+.plate.render { background: #ffffff; }
+.plate.render img { filter: none; }
+.plates > .plate:only-child { grid-column: 1 / -1; }
+.plates > .plate:only-child img { max-height: 30rem; }
+.tools > .dwg:first-child { border-top: 0; padding-top: 0.75rem; }
+.dwg-head h4 { font-family: var(--cond); font-weight: 500; font-size: 1.375rem; line-height: 1.15; }
+.symbols { display: grid; gap: var(--gap); }
+.symgroup { border: 1px solid var(--grid); background: var(--paper); padding: clamp(0.75rem, 2vw, 1.5rem); }
+.symgroup figcaption { color: var(--graphite); font-size: 0.9375rem; margin-bottom: 1.1rem; }
+.symgrid { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 1.5rem 1rem; }
+.symgrid li { min-width: 0; display: grid; grid-template-rows: 6rem auto; justify-items: center; align-content: start; row-gap: 0.5rem; text-align: center; }
+.sym { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; }
+.sym img { display: block; max-width: 100%; height: auto; filter: var(--invert); }
+.sym-name { font-size: 0.8125rem; line-height: 1.3; max-width: 100%; overflow-wrap: anywhere; }
+.plate figcaption { margin-top: 0.75rem; color: var(--graphite); font-size: 0.9375rem; }
+
+/* Kopf */
+.hero {
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); row-gap: 2.5rem;
+  align-items: center; padding-block: clamp(2rem, 5vw, 4rem) clamp(3.5rem, 7vw, 5.5rem);
+}
+.hero-text { grid-column: 1 / span 8; }
+.hero h1 {
+  font-family: var(--cond); font-weight: 600; font-size: clamp(2.75rem, 1.4rem + 4.4vw, 4.75rem);
+  line-height: 0.95; letter-spacing: -0.012em;
+}
+.role { margin-top: 1.1rem; font-size: 1.3125rem; line-height: 1.35; }
+.role span { color: var(--graphite); }
+.intro { margin-top: 1.6rem; max-width: 58ch; }
+
+/* Abschnitte */
+.block { border-top: 2px solid var(--ink); padding-block: 1.4rem clamp(3.5rem, 7vw, 6rem); }
+.block-head {
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); row-gap: 0.6rem;
+  margin-bottom: clamp(2rem, 4vw, 3.25rem);
+}
+.block-head h2 { grid-column: 1 / span 4; font-family: var(--cond); font-weight: 500; font-size: 1.75rem; line-height: 1.1; }
+.block-head > p, .block-lead { grid-column: 5 / span 7; }
+.block-head p { color: var(--graphite); max-width: 62ch; }
+.block-lead { display: grid; gap: 1.25rem; align-content: start; }
+.block-lead .data { max-width: 62ch; }
+.data a { font-weight: 500; }
+
+/* Zeichnungen */
+.dwg { padding-block: 2.25rem 3rem; border-top: 1px solid var(--grid); }
+.dwg:first-of-type { border-top: 0; padding-top: 0; }
+.dwg-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.25rem 2rem; margin-bottom: 1.1rem; }
+.dwg-head h3 { font-family: var(--cond); font-weight: 500; font-size: 1.5rem; line-height: 1.15; }
+.state { color: var(--graphite); font-size: 0.9375rem; }
+.plates { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--gap); align-items: stretch; }
+.dwg-body { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); row-gap: 1rem; margin-top: 1.5rem; }
+.dwg-body > * { grid-column: 1 / span 7; }
+.dwg-body > p:first-child { max-width: 62ch; }
+.pdf { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 1rem; }
+.pdf a { font-weight: 500; }
+.pdf span { color: var(--graphite); font-size: 0.9375rem; }
+
+/* Kenndaten */
+.data { max-width: 44rem; border-bottom: 1px solid var(--grid); }
+.data > div { display: grid; grid-template-columns: minmax(7rem, 9rem) minmax(0, 1fr); gap: 1rem; padding-block: 0.45rem; border-top: 1px solid var(--grid); }
+.data dt { color: var(--graphite); }
+.data dd { font-variant-numeric: lining-nums tabular-nums; min-width: 0; }
+
+/* Listen-Einträge */
+.more { margin-top: 1rem; }
+.more-title { font-family: var(--cond); font-weight: 500; font-size: 1.25rem; padding-block: 1.25rem 0.5rem; border-top: 1px solid var(--grid); }
+.entry { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); row-gap: 0.6rem; padding-block: 1.4rem; border-top: 1px solid var(--grid); }
+.entries > .entry:first-child { border-top: 0; }
+.more .entries > .entry:first-child { padding-top: 0.5rem; }
+.entry-head { grid-column: 1 / span 4; }
+.entry-head h3, .entry-head h4 { font-family: var(--cond); font-weight: 500; font-size: 1.25rem; line-height: 1.2; }
+.entry-head .state { margin-top: 0.25rem; }
+.entry-body { grid-column: 5 / span 8; display: grid; gap: 1rem; }
+.entry-body p { max-width: 62ch; }
+.dash li { position: relative; padding-left: 1.1em; max-width: 52ch; }
+.dash li + li { margin-top: 0.3rem; }
+.dash li::before { content: "–"; position: absolute; left: 0; color: var(--graphite); }
+
+/* Dank */
+.thanks .block-head { margin-bottom: 0; }
+.thanks .block-head p { color: var(--ink); font-size: clamp(1.1875rem, 1rem + 0.6vw, 1.4375rem); line-height: 1.5; max-width: 50ch; }
+
+/* Kontakt */
+.contact { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); row-gap: 2.5rem; }
+.contact .c-mail { grid-column: 1 / span 4; }
+.contact .c-sig { grid-column: 1 / span 8; }
+.mail { font-size: 1.125rem; font-weight: 500; margin-bottom: 0.5rem; }
+.contact h3 { font-family: var(--cond); font-weight: 500; font-size: 1.25rem; margin-bottom: 0.5rem; }
+.note { color: var(--graphite); max-width: 62ch; }
+.fpr-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.5rem 1.25rem; margin-block: 0.4rem 0.9rem; }
+.fpr { font-family: var(--mono); font-size: 1.0625rem; letter-spacing: 0.02em; display: inline-flex; flex-wrap: wrap; column-gap: 1.25ch; user-select: all; }
+.fpr > span { white-space: nowrap; }
+button.copy {
+  font: inherit; font-family: var(--sans); font-size: 0.9375rem; font-weight: 500; color: var(--ink); background: none; border: 0; padding: 0;
+  cursor: pointer; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.22em;
+}
+button.copy:hover { text-decoration-thickness: 2px; color: var(--accent); }
+
+/* Fuß */
+.foot { border-top: 1px solid var(--grid); padding-top: 1rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.4rem 2rem; color: var(--graphite); font-size: 0.875rem; }
+.foot .privacy { flex-basis: 100%; max-width: 78ch; }
+
+/* Schmale Bildschirme */
+@media (max-width: 60rem) {
+  .hero-text { grid-column: 1 / -1; }
+  .dwg-body > * { grid-column: 1 / -1; }
+}
+@media (max-width: 60rem) {
+  .symgrid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 48rem) {
+  .block-head h2, .block-head > p, .block-lead, .entry-head, .entry-body, .contact .c-mail, .contact .c-sig { grid-column: 1 / -1; }
+  .plates { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 34rem) {
+  .data > div { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .role { font-size: 1.1875rem; }
+  .plate { padding: 0.6rem; }
+  .symgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.1rem 0.6rem; }
+  .symgrid li { grid-template-rows: 4.75rem auto; }
+}
+
+/* Druck: nur die gewählte Sprache, schwarz auf weiß */
+@media print {
+  :root, :root:not([data-theme="light"]), :root[data-theme="dark"] {
+    --paper: #ffffff; --ink: #000000; --graphite: #444444; --grid: #bbbbbb; --accent: #000000; --invert: none; color-scheme: light;
+  }
+  .top, button.copy { display: none; }
+  .page { padding: 0; max-width: none; }
+  .hero { padding-block: 0 1.5rem; }
+  .block { padding-block: 0.8rem 1.6rem; }
+  .entry, .contact, .dwg-body { display: block; }
+  .entry-head, .entry-body > * + *, .contact > div + div, .dwg-body > * + * { margin-top: 0.6rem; }
+  .plate, .symgroup, .data > div, .dash li, .contact, .entry { break-inside: avoid; }
+  h2, h3, h4, .dwg-head, .entry-head { break-after: avoid; }
+  a { text-decoration: none; }
+}
+</style>
+
+</head>
+<body>
+<div class="page">
+
+  <div data-lang="en" lang="en">
+    <header class="top">
+      <nav aria-label="Sections"><a href="#apprentices">Drawings for apprentices</a><a href="#projects">Projects</a><a href="#contact">Contact</a></nav>
+      <div class="lang" role="group" aria-label="Sprache / Language">
+        <button type="button" data-set-lang="de" aria-pressed="false">Deutsch</button>
+        <button type="button" data-set-lang="en" aria-pressed="false">English</button>
+      </div>
+    </header>
+
+    <section class="hero" aria-labelledby="name-en">
+      <div class="hero-text">
+        <h1 id="name-en">Johannes Hermges</h1>
+        <p class="role">Mechatronics technician for refrigeration<br><span>Master craftsman candidate, refrigeration systems</span></p>
+        <p class="intro">I did maintenance and repairs on industrial refrigeration systems with ammonia and CO<sub>2</sub>. I also worked on special-purpose machines. For refrigeration apprentices, I draw practice pieces in Autodesk Fusion. Other trainers can use them for free. In my workshop, I build tools and fixtures for my work.</p>
+      </div>
+    </section>
+
+    <section class="block" id="apprentices" aria-labelledby="h-apprentices">
+      <div class="block-head"><h2 id="h-apprentices">Drawings for apprentices</h2><div class="block-lead"><p>My idea: up to the journeyman exam, apprentices build the typical components of a refrigeration system once themselves. Normally you buy these parts and install them. When apprentices build them, they understand how they work.</p><dl class="data"><div><dt>Sequence</dt><dd>The pieces build on each other, from bending and flaring in the first year up to the exam.</dd></div><div><dt>Drawings</dt><dd>Isometric view, a view with all dimensions and, where necessary, a parts list with item numbers. I draw them in Autodesk Fusion.</dd></div><div><dt>Use</dt><dd>You can download every drawing as a PDF and use it for your own apprentices, also with changes. Please keep my name on the drawings.</dd></div><div><dt>Licence</dt><dd><a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>, credit: Johannes Hermges</dd></div></dl></div></div>
+      
+      <article class="dwg" id="lj1-uebung1-en" aria-labelledby="h-lj1-uebung1-en">
+        <div class="dwg-head">
+          <h3 id="h-lj1-uebung1-en">Exercise 1, first year: flare connections</h3>
+          <p class="state">April 2026, 2 sheets</p>
+        </div>
+        <div class="plates"><figure class="plate"><img src="drawings/lj1-uebung1-isometrie.png" width="1600" height="961" alt="Isometric view of the pipe loop with flare T-pieces and flare nuts" loading="lazy" decoding="async"><figcaption>Sheet 1: isometric view</figcaption></figure><figure class="plate"><img src="drawings/lj1-uebung1-masse.png" width="1600" height="917" alt="View of the pipe loop with dimensions 150, 55 and 105 mm and two 90 degree bends" loading="lazy" decoding="async"><figcaption>Sheet 2: view with dimensions</figcaption></figure></div>
+        <div class="dwg-body">
+          <p>Apprentices bend copper pipe 10 × 1 mm with the bending tool and make flare connections. Parts: two flare T-pieces and six flare nuts 5/8″ UNF to DIN EN 1254, copper pipe to DIN EN 12735-1.</p>
+          
+          <p class="pdf"><a href="downloads/lj1-uebungsaufgabe-1.pdf" type="application/pdf">Drawing as PDF</a> <span>2 sheets, 182 KB</span></p>
+        </div>
+      </article>
+      <article class="dwg" id="lj1-waermetauscher-en" aria-labelledby="h-lj1-waermetauscher-en">
+        <div class="dwg-head">
+          <h3 id="h-lj1-waermetauscher-en">Heat exchanger, first year</h3>
+          <p class="state">Version 0.1, May 2026, 3 sheets</p>
+        </div>
+        <div class="plates"><figure class="plate"><img src="drawings/lj1-waermetauscher-isometrie.png" width="1376" height="928" alt="Isometric view of the tube-in-tube heat exchanger with item numbers 1 to 5" loading="lazy" decoding="async"><figcaption>Sheet 1: isometric view with item numbers</figcaption></figure><figure class="plate"><img src="drawings/lj1-waermetauscher-masse.png" width="1600" height="822" alt="View of the heat exchanger with dimensions 300 and 60 mm" loading="lazy" decoding="async"><figcaption>Sheet 2: view with dimensions</figcaption></figure></div>
+        <div class="dwg-body">
+          <p>A tube-in-tube heat exchanger from copper. A 10 mm pipe goes through a 22 mm pipe. Two T-pieces 22/15/22 and two reducers 22/10 connect the pipes. A section on sheet 3 shows the inner pipe.</p>
+          
+          <p class="pdf"><a href="downloads/lj1-waermetauscher.pdf" type="application/pdf">Drawing as PDF</a> <span>3 sheets, 174 KB</span></p>
+        </div>
+      </article>
+      <article class="dwg" id="gp1-verdampfer-en" aria-labelledby="h-gp1-verdampfer-en">
+        <div class="dwg-head">
+          <h3 id="h-gp1-verdampfer-en">Evaporator for the practice board</h3>
+          <p class="state">Version 0.1, July 2026, 3 sheets</p>
+        </div>
+        <div class="plates"><figure class="plate"><img src="drawings/gp1-verdampfer-isometrie.png" width="883" height="1084" alt="Isometric view of the evaporator coil on its bracket" loading="lazy" decoding="async"><figcaption>Sheet 1: isometric view</figcaption></figure><figure class="plate"><img src="drawings/gp1-verdampfer-masse.png" width="1150" height="861" alt="Evaporator coil with dimensions 90, 100, 185 and 25 mm and the bending radius" loading="lazy" decoding="async"><figcaption>Sheet 2: view with dimensions</figcaption></figure></div>
+        <div class="dwg-body">
+          <p>A coil from copper pipe. Apprentices bend it with the bending tool to the dimensions in the drawing. A bracket from flat steel holds the coil on the board.</p>
+          
+          <p class="pdf"><a href="downloads/gp1-verdampfer.pdf" type="application/pdf">Drawing as PDF</a> <span>3 sheets, 126 KB</span></p>
+        </div>
+      </article>
+      <article class="dwg" id="gp1-brett-en" aria-labelledby="h-gp1-brett-en">
+        <div class="dwg-head">
+          <h3 id="h-gp1-brett-en">Practice board for the journeyman exam, part 1</h3>
+          <p class="state">Version 0.1, July 2026, 4 sheets</p>
+        </div>
+        <div class="plates"><figure class="plate"><img src="drawings/gp1-brett-isometrie.png" width="1600" height="940" alt="Isometric view of the practice board with item numbers 1 to 9" loading="lazy" decoding="async"><figcaption>Sheet 1: isometric view with item numbers</figcaption></figure><figure class="plate"><img src="drawings/gp1-brett-draufsicht.png" width="1600" height="1176" alt="View of the practice board, 800 by 600 mm, with dimensions and areas for the junction boxes" loading="lazy" decoding="async"><figcaption>Sheet 2: view with dimensions</figcaption></figure></div>
+        <div class="dwg-body">
+          <p>Apprentices practise pipe work and the installation of refrigeration components on this board. The drawing set has a parts list with item numbers, a view with all dimensions and two detail sheets.</p>
+          <dl class="data"><div><dt>Base plate</dt><dd>Chipboard, 800 × 600 × 20 mm</dd></div><div><dt>Pipe</dt><dd>Copper, 10 mm and 6 mm</dd></div><div><dt>Components</dt><dd>Solenoid valve Danfoss EVR 3, expansion valve Danfoss TE 2, low-pressure switch Danfoss on a bracket, Schrader valve 7/16″ UNF, two T-pieces 10/6/10</dd></div></dl>
+          <p class="pdf"><a href="downloads/gp1-uebungsbrett.pdf" type="application/pdf">Drawing as PDF</a> <span>4 sheets, 269 KB</span></p>
+        </div>
+      </article>
+      <div class="more">
+        <h3 class="more-title">Planned pieces</h3>
+        <div class="entries">
+          <div class="entry">
+            <div class="entry-head"><h4>Header without fittings</h4><p class="state">First year</p></div>
+            <div class="entry-body"><p>A header pipe with three branches. The branches are pulled out and the joints are expanded, without T-pieces or couplings.</p></div>
+          </div>
+          <div class="entry">
+            <div class="entry-head"><h4>Refrigerant distributor</h4><p class="state">Before part 1</p></div>
+            <div class="entry-body"><p>A distributor head with four injection tubes of the same length, as in front of a finned evaporator. Apprentices see why all tubes must have the same length.</p></div>
+          </div>
+          <div class="entry">
+            <div class="entry-head"><h4>Suction accumulator</h4><p class="state">After part 1</p></div>
+            <div class="entry-body"><p>A vessel from copper pipe. The outlet is a U-tube with a small oil hole in the bend. The accumulator keeps liquid refrigerant away from the compressor, but the oil still returns through the hole.</p></div>
+          </div>
+          <div class="entry">
+            <div class="entry-head"><h4>Finned heat exchanger</h4><p class="state">After part 1</p></div>
+            <div class="entry-body"><p>Two hairpin tubes with aluminium fins pushed on. The return bends are brazed. This is how a finned evaporator is built.</p></div>
+          </div>
+          <div class="entry">
+            <div class="entry-head"><h4>Pipe coil</h4><p class="state">After part 1</p></div>
+            <div class="entry-body"><p>Copper pipe bent evenly into a coil over a mandrel, as in a tank for heat recovery. Difficult bending work with the same pitch on all turns.</p></div>
+          </div>
+          <div class="entry">
+            <div class="entry-head"><h4>Heat pipe</h4><p class="state">Before part 2</p></div>
+            <div class="entry-body"><p>A copper pipe with some water under vacuum, pinched off and brazed. It shows evaporation and condensation without a compressor. Apprentices practise evacuation and pinching off.</p></div>
+          </div>
+          <div class="entry">
+            <div class="entry-head"><h4>Shell and tube heat exchanger</h4><p class="state">Before part 2</p></div>
+            <div class="entry-body"><p>Three tubes in a shell, built like a water-cooled condenser. The next step after the tube-in-tube heat exchanger from the first year.</p></div>
+          </div>
+          <div class="entry">
+            <div class="entry-head"><h4>Suction line with oil trap</h4><p class="state">Before part 2</p></div>
+            <div class="entry-body"><p>A riser with an oil trap, a slope to the compressor and a pipe loop against vibration. Apprentices learn to route pipes so that the oil returns.</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="more">
+        <h3 class="more-title">Tools and training</h3>
+        <div class="tools">
+        <article class="dwg tool" id="ri-en" aria-labelledby="h-ri-en">
+          <div class="dwg-head">
+            <h4 id="h-ri-en">P&amp;ID symbol library for draw.io</h4>
+            <p class="state">Version 4, December 2026</p>
+          </div>
+          <div class="symbols"><figure class="symgroup"><figcaption>Refrigeration to DIN EN 1861</figcaption><ul class="symgrid"><li><span class="sym"><img src="drawings/symbole/k-verdichter.svg" width="136" height="79" alt="" loading="lazy" decoding="async"></span><span class="sym-name">Semi-hermetic compressor</span></li><li><span class="sym"><img src="drawings/symbole/k-rippenrohr.svg" width="117" height="60" alt="" loading="lazy" decoding="async"></span><span class="sym-name">Finned-tube heat exchanger</span></li><li><span class="sym"><img src="drawings/symbole/k-platten-wt.svg" width="98" height="60" alt="" loading="lazy" decoding="async"></span><span class="sym-name">Plate heat exchanger</span></li><li><span class="sym"><img src="drawings/symbole/k-abscheider.svg" width="79" height="79" alt="" loading="lazy" decoding="async"></span><span class="sym-name">Separator</span></li><li><span class="sym"><img src="drawings/symbole/k-oelabscheider.svg" width="79" height="79" alt="" loading="lazy" decoding="async"></span><span class="sym-name">Oil separator with float</span></li><li><span class="sym"><img src="drawings/symbole/k-filtertrockner.svg" width="98" height="42" alt="" loading="lazy" decoding="async"></span><span class="sym-name">Filter drier</span></li><li><span class="sym"><img src="drawings/symbole/k-magnetventil.svg" width="60" height="60" alt="" loading="lazy" decoding="async"></span><span class="sym-name">Solenoid valve</span></li><li><span class="sym"><img src="drawings/symbole/k-sicherheitsventil.svg" width="42" height="79" alt="" loading="lazy" decoding="async"></span><span class="sym-name">Safety valve</span></li></ul></figure><figure class="symgroup"><figcaption>Heating and chilled water</figcaption><ul class="symgrid"><li><span class="sym"><img src="drawings/symbole/h-heizkessel.svg" width="79" height="79" alt="" loading="lazy" decoding="async"></span><span class="sym-name">Boiler</span></li><li><span class="sym"><img src="drawings/symbole/h-waermepumpe.svg" width="117" height="79" alt="" loading="lazy" decoding="async"></span><span class="sym-name">Heat pump</span></li><li><span class="sym"><img src="drawings/symbole/h-kaltwassersatz.svg" width="117" height="79" alt="" loading="lazy" decoding="async"></span><span class="sym-name">Water chiller</span></li><li><span class="sym"><img src="drawings/symbole/h-pufferspeicher.svg" width="54" height="92" alt="" loading="lazy" decoding="async"></span><span class="sym-name">Buffer tank</span></li><li><span class="sym"><img src="drawings/symbole/h-umwaelzpumpe.svg" width="42" height="42" alt="" loading="lazy" decoding="async"></span><span class="sym-name">Circulating pump, speed-con&shy;trolled</span></li><li><span class="sym"><img src="drawings/symbole/h-dreiwegemischer.svg" width="98" height="79" alt="" loading="lazy" decoding="async"></span><span class="sym-name">Three-way mixing valve with motor</span></li><li><span class="sym"><img src="drawings/symbole/h-ausdehnungsgefaess.svg" width="42" height="79" alt="" loading="lazy" decoding="async"></span><span class="sym-name">Diaphragm expansion vessel</span></li><li><span class="sym"><img src="drawings/symbole/h-heizkoerper.svg" width="60" height="42" alt="" loading="lazy" decoding="async"></span><span class="sym-name">Radiator</span></li></ul></figure><figure class="symgroup"><figcaption>Pneumatics and hydraulics to DIN ISO 1219</figcaption><ul class="symgrid"><li><span class="sym"><img src="drawings/symbole/p-kompressor.svg" width="92" height="92" alt="" loading="lazy" decoding="async"></span><span class="sym-name">Compressor</span></li><li><span class="sym"><img src="drawings/symbole/p-druckluftbehaelter.svg" width="34" height="64" alt="" loading="lazy" decoding="async"></span><span class="sym-name">Air receiver</span></li><li><span class="sym"><img src="drawings/symbole/p-5-2-wegeventil.svg" width="125" height="64" alt="" loading="lazy" decoding="async"></span><span class="sym-name">5/2 directional valve, solenoid</span></li><li><span class="sym"><img src="drawings/symbole/p-4-3-wegeventil.svg" width="155" height="64" alt="" loading="lazy" decoding="async"></span><span class="sym-name">4/3 directional valve, lever</span></li><li><span class="sym"><img src="drawings/symbole/p-zylinder-doppelt.svg" width="155" height="64" alt="" loading="lazy" decoding="async"></span><span class="sym-name">Double-acting cylinder</span></li><li><span class="sym"><img src="drawings/symbole/p-zylinder-einfach.svg" width="155" height="64" alt="" loading="lazy" decoding="async"></span><span class="sym-name">Single-acting cylinder</span></li><li><span class="sym"><img src="drawings/symbole/p-drosselrueckschlag.svg" width="64" height="64" alt="" loading="lazy" decoding="async"></span><span class="sym-name">One-way flow control valve</span></li><li><span class="sym"><img src="drawings/symbole/p-wechselventil.svg" width="94" height="64" alt="" loading="lazy" decoding="async"></span><span class="sym-name">Shuttle valve (OR)</span></li></ul></figure></div>
+          <div class="dwg-body">
+            <p>Three libraries for draw.io: refrigeration to DIN EN 1861, heating and chilled water, and pneumatics and hydraulics to DIN ISO 1219. I drew all symbols myself. With example diagrams, for example an NH<sub>3</sub> pump circulation system with hot gas defrost, and A3 templates with a title block.</p>
+            <dl class="data"><div><dt>Licence</dt><dd><a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>, credit: Johannes Hermges</dd></div></dl>
+            <p class="pdf"><a href="downloads/ri-symbolbibliothek-v4.zip" type="application/zip" download>Library as ZIP</a> <span>for draw.io, 2.8 MB</span></p>
+          </div>
+        </article>
+        <article class="dwg tool" id="logph-en" aria-labelledby="h-logph-en">
+          <div class="dwg-head">
+            <h4 id="h-logph-en">log p,h calculator</h4>
+            <p class="state">Prototype</p>
+          </div>
+          <div class="plates"><figure class="plate render"><img src="drawings/logph-rechner.jpg" width="1256" height="647" alt="Screenshot of the calculator with the log p,h diagram of ammonia and a refrigeration cycle" loading="lazy" decoding="async"><figcaption>R717 with evaporation at −10 °C and condensation at 35 °C</figcaption></figure></div>
+          <div class="dwg-body">
+            <p>A web calculator for the single-stage refrigeration cycle. You enter evaporation, condensation, superheat and subcooling. The calculator draws the cycle in the log p,h diagram at once and calculates the key values. Ten refrigerants, for example R717, R744, R290, R134a and R1234yf. The property data comes from CoolProp.</p>
+            
+            <p class="pdf"><a href="logph-rechner.html">Open the calculator</a> <span>runs in your browser, no sign-up</span></p>
+          </div>
+        </article>
+        <article class="dwg tool" id="nh3-en" aria-labelledby="h-nh3-en">
+          <div class="dwg-head">
+            <h4 id="h-nh3-en">Training: ammonia as a refrigerant</h4>
+            <p class="state">Slides done</p>
+          </div>
+          
+          <div class="dwg-body">
+            <p>Two versions: a training for the building technicians who operate the systems, approximately 1 hour, and an in-depth course for apprentices, approximately 4 hours, with quiz rounds and a final test. Motto: respect yes, panic no. My four rules for a leak: never alone, always have the mask with you, do not play the hero, and if your skin or eyes burn, get out.</p>
+            
+            
+          </div>
+        </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="projects" aria-labelledby="h-projects">
+      <div class="block-head"><h2 id="h-projects">Projects</h2><p>I design these projects now. The pictures show the current 3D models. I will add the drawings when they are complete.</p></div>
+      
+      <article class="dwg" id="workbench" aria-labelledby="h-workbench">
+        <div class="dwg-head">
+          <h3 id="h-workbench">Folding workbench</h3>
+          <p class="state">Design phase</p>
+        </div>
+        <div class="plates"><figure class="plate render"><img src="drawings/werkbank-iso.jpg" width="1336" height="1511" alt="3D model of the folding workbench with the top and four legs" loading="lazy" decoding="async"><figcaption>Model in FreeCAD: view from above</figcaption></figure><figure class="plate render"><img src="drawings/werkbank-unten.jpg" width="1366" height="1320" alt="3D model of the workbench from below with the aluminium frame, the legs and the diagonal toggle struts" loading="lazy" decoding="async"><figcaption>View from below: legs and toggle struts</figcaption></figure></div>
+        <div class="dwg-body">
+          <p>You can fold this workbench flat. The frame is aluminium profile item 30×30, the top is birch plywood 15 mm. Toggle struts lock the legs 3° past the dead centre. Folded, the workbench is only 45 mm high.</p>
+          <dl class="data"><div><dt>Dimensions</dt><dd>1000 × 600 mm, height 800–900 mm</dd></div><div><dt>Load</dt><dd>150 kg</dd></div><div><dt>Software</dt><dd>FreeCAD</dd></div></dl>
+        </div>
+      </article>
+      <article class="dwg" id="cablebox" aria-labelledby="h-cablebox">
+        <div class="dwg-head">
+          <h3 id="h-cablebox">Cable box with length measurement</h3>
+          <p class="state">Design phase</p>
+        </div>
+        <div class="plates"><figure class="plate render"><img src="drawings/kabelbox-iso.jpg" width="1600" height="1012" alt="3D model of the cable box with five copper-coloured spools, blue measuring heads and cutters in a transparent Eurobox" loading="lazy" decoding="async"><figcaption>3D model, version 2.3: five spools, measuring heads and cutters in the Eurobox</figcaption></figure><figure class="plate render"><img src="drawings/kabelbox-schneider.jpg" width="1600" height="978" alt="Close-up of the cable box with measuring heads, cutters and wires that come out at the front" loading="lazy" decoding="async"><figcaption>Front: the wires come out through the measuring heads and cutters</figcaption></figure></div>
+        <div class="dwg-body">
+          <p>A Eurobox with five channels for single-core wire. A measuring wheel measures each wire. The cut records the length for the job. An ESP32 sends the record to my phone and to my job software.</p>
+          <dl class="data"><div><dt>Housing</dt><dd>Eurobox 800 × 600 mm, 320 or 420 mm high</dd></div><div><dt>Spools</dt><dd>In cassettes that you can lift out without removing other parts</dd></div><div><dt>Electronics</dt><dd>ESP32, rotary encoder on the measuring wheel, LiFePO4 battery</dd></div><div><dt>Manufacturing</dt><dd>3D printing in PETG on Bambu Lab P1S, aluminium profile 20 × 20, standard parts from Ganter</dd></div></dl>
+        </div>
+      </article>
+    </section>
+
+    <section class="block" id="contact" aria-labelledby="h-contact">
+      <div class="block-head"><h2 id="h-contact">Contact</h2></div>
+      <div class="contact">
+        <div class="c-sig">
+          <h3>Digital signature (OpenPGP)</h3>
+          <p class="note">Fingerprint of my key</p>
+          <div class="fpr-line">
+            <span class="fpr" id="fpr-en"><span>7E00 9255 2068 AC9F 6C9B</span> <span>018E 6EFB 0B4B F212 FB50</span></span>
+            <button class="copy" type="button" data-copy="7E0092552068AC9F6C9B018E6EFB0B4BF212FB50" aria-controls="fpr-en" data-label="Copy" data-done="Copied" data-fallback="Selected, press Ctrl+C">Copy</button>
+          </div>
+          <p class="note">I sign important emails with this key. A signed email from me contains my public key. Your email program shows the fingerprint of that key. If it is the same as the fingerprint on this page, the email is from me and nobody changed it.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block thanks" aria-labelledby="h-thanks-en">
+      <div class="block-head"><h2 id="h-thanks-en">Thank you</h2><p>A special thank you goes to Dirk Köllen, the head of Apparaco Sondermaschinenbau. He is a great person and a big inspiration in my life. With him, I had the chance to learn more and more, and I see him as my mentor. Thank you, Dirk, for everything.</p></div>
+    </section>
+
+    <footer class="foot">
+      <p>© 2026 Johannes Hermges. Drawings of the practice pieces under CC BY 4.0.</p>
+      <p>Last update: December 2026</p>
+      <p class="privacy">Privacy: This page sets no cookies and loads nothing from other servers. Only your browser saves your language choice and your inputs in the log p,h calculator. The host GitHub stores the IP addresses of visitors for security reasons.</p>
+    </footer>
+  </div>
+
+  <div data-lang="de" lang="de" hidden>
+    <header class="top">
+      <nav aria-label="Seitenbereiche"><a href="#azubis">Zeichnungen für Azubis</a><a href="#projekte">Projekte</a><a href="#kontakt">Kontakt</a></nav>
+      <div class="lang" role="group" aria-label="Sprache / Language">
+        <button type="button" data-set-lang="de" aria-pressed="false">Deutsch</button>
+        <button type="button" data-set-lang="en" aria-pressed="false">English</button>
+      </div>
+    </header>
+
+    <section class="hero" aria-labelledby="name-de">
+      <div class="hero-text">
+        <h1 id="name-de">Johannes Hermges</h1>
+        <p class="role">Mechatroniker für Kältetechnik<br><span>Meisterschüler Kälteanlagenbauer</span></p>
+        <p class="intro">Ich habe Industriekälteanlagen mit Ammoniak und CO<sub>2</sub> gewartet und repariert. Außerdem habe ich im Sondermaschinenbau gearbeitet. Für Azubis der Kältetechnik zeichne ich Übungsstücke in Autodesk Fusion. Andere Ausbilder können sie frei nutzen. In meiner Werkstatt baue ich Werkzeuge und Vorrichtungen für meine Arbeit.</p>
+      </div>
+    </section>
+
+    <section class="block" id="azubis" aria-labelledby="h-azubis">
+      <div class="block-head"><h2 id="h-azubis">Zeichnungen für Azubis</h2><div class="block-lead"><p>Meine Idee: Bis zur Gesellenprüfung bauen Azubis die typischen Bauteile einer Kälteanlage einmal selbst. Diese Teile kauft man sonst fertig und baut sie ein. Wer sie selbst baut, versteht, wie sie funktionieren.</p><dl class="data"><div><dt>Aufbau</dt><dd>Die Stücke bauen aufeinander auf, vom Biegen und Bördeln im ersten Lehrjahr bis zur Prüfung.</dd></div><div><dt>Zeichnungen</dt><dd>Isometrie, Ansicht mit allen Maßen und, wo nötig, Stückliste mit Positionsnummern. Ich zeichne sie in Autodesk Fusion.</dd></div><div><dt>Nutzung</dt><dd>Jede Zeichnung gibt es als PDF. Sie dürfen sie für Ihre eigenen Azubis übernehmen und auch ändern. Bitte lassen Sie meinen Namen auf den Zeichnungen stehen.</dd></div><div><dt>Lizenz</dt><dd><a href="https://creativecommons.org/licenses/by/4.0/deed.de" rel="license">CC BY 4.0</a>, Namensnennung: Johannes Hermges</dd></div></dl></div></div>
+      
+      <article class="dwg" id="lj1-uebung1-de" aria-labelledby="h-lj1-uebung1-de">
+        <div class="dwg-head">
+          <h3 id="h-lj1-uebung1-de">Übungsaufgabe 1, erstes Lehrjahr: Bördelverbindungen</h3>
+          <p class="state">April 2026, 2 Blätter</p>
+        </div>
+        <div class="plates"><figure class="plate"><img src="drawings/lj1-uebung1-isometrie.png" width="1600" height="961" alt="Isometrie der Rohrschleife mit Bördel-T-Stücken und Bördelmuttern" loading="lazy" decoding="async"><figcaption>Blatt 1: Isometrie</figcaption></figure><figure class="plate"><img src="drawings/lj1-uebung1-masse.png" width="1600" height="917" alt="Ansicht der Rohrschleife mit den Maßen 150, 55 und 105 mm und zwei 90-Grad-Bögen" loading="lazy" decoding="async"><figcaption>Blatt 2: Ansicht mit Maßen</figcaption></figure></div>
+        <div class="dwg-body">
+          <p>Azubis biegen Kupferrohr 10 × 1 mm mit der Biegezange und stellen Bördelverbindungen her. Teile: zwei Bördel-T-Stücke und sechs Bördelmuttern 5/8″ UNF nach DIN EN 1254, Kupferrohr nach DIN EN 12735-1.</p>
+          
+          <p class="pdf"><a href="downloads/lj1-uebungsaufgabe-1.pdf" type="application/pdf">Zeichnung als PDF</a> <span>2 Blätter, 182 KB</span></p>
+        </div>
+      </article>
+      <article class="dwg" id="lj1-waermetauscher-de" aria-labelledby="h-lj1-waermetauscher-de">
+        <div class="dwg-head">
+          <h3 id="h-lj1-waermetauscher-de">Wärmetauscher, erstes Lehrjahr</h3>
+          <p class="state">Version 0.1, Mai 2026, 3 Blätter</p>
+        </div>
+        <div class="plates"><figure class="plate"><img src="drawings/lj1-waermetauscher-isometrie.png" width="1376" height="928" alt="Isometrie des Rohr-in-Rohr-Wärmetauschers mit den Positionsnummern 1 bis 5" loading="lazy" decoding="async"><figcaption>Blatt 1: Isometrie mit Positionsnummern</figcaption></figure><figure class="plate"><img src="drawings/lj1-waermetauscher-masse.png" width="1600" height="822" alt="Ansicht des Wärmetauschers mit den Maßen 300 und 60 mm" loading="lazy" decoding="async"><figcaption>Blatt 2: Ansicht mit Maßen</figcaption></figure></div>
+        <div class="dwg-body">
+          <p>Ein Rohr-in-Rohr-Wärmetauscher aus Kupfer. Ein 10er Rohr läuft durch ein 22er Rohr. Zwei T-Stücke 22/15/22 und zwei Reduzierungen 22/10 verbinden die Rohre. Ein Schnitt auf Blatt 3 zeigt das innere Rohr.</p>
+          
+          <p class="pdf"><a href="downloads/lj1-waermetauscher.pdf" type="application/pdf">Zeichnung als PDF</a> <span>3 Blätter, 174 KB</span></p>
+        </div>
+      </article>
+      <article class="dwg" id="gp1-verdampfer-de" aria-labelledby="h-gp1-verdampfer-de">
+        <div class="dwg-head">
+          <h3 id="h-gp1-verdampfer-de">Verdampfer für das Übungsbrett</h3>
+          <p class="state">Version 0.1, Juli 2026, 3 Blätter</p>
+        </div>
+        <div class="plates"><figure class="plate"><img src="drawings/gp1-verdampfer-isometrie.png" width="883" height="1084" alt="Isometrie der Verdampferschlange auf ihrem Halter" loading="lazy" decoding="async"><figcaption>Blatt 1: Isometrie</figcaption></figure><figure class="plate"><img src="drawings/gp1-verdampfer-masse.png" width="1150" height="861" alt="Verdampferschlange mit den Maßen 90, 100, 185 und 25 mm und dem Biegeradius" loading="lazy" decoding="async"><figcaption>Blatt 2: Ansicht mit Maßen</figcaption></figure></div>
+        <div class="dwg-body">
+          <p>Eine Rohrschlange aus Kupferrohr. Azubis biegen sie mit der Biegezange nach den Maßen der Zeichnung. Ein Halter aus Flachstahl hält die Schlange am Brett.</p>
+          
+          <p class="pdf"><a href="downloads/gp1-verdampfer.pdf" type="application/pdf">Zeichnung als PDF</a> <span>3 Blätter, 126 KB</span></p>
+        </div>
+      </article>
+      <article class="dwg" id="gp1-brett-de" aria-labelledby="h-gp1-brett-de">
+        <div class="dwg-head">
+          <h3 id="h-gp1-brett-de">Übungsbrett für die Gesellenprüfung Teil 1</h3>
+          <p class="state">Version 0.1, Juli 2026, 4 Blätter</p>
+        </div>
+        <div class="plates"><figure class="plate"><img src="drawings/gp1-brett-isometrie.png" width="1600" height="940" alt="Isometrie des Übungsbretts mit den Positionsnummern 1 bis 9" loading="lazy" decoding="async"><figcaption>Blatt 1: Isometrie mit Positionsnummern</figcaption></figure><figure class="plate"><img src="drawings/gp1-brett-draufsicht.png" width="1600" height="1176" alt="Ansicht des Übungsbretts, 800 mal 600 mm, mit Maßen und Flächen für die Abzweigdosen" loading="lazy" decoding="async"><figcaption>Blatt 2: Ansicht mit Maßen</figcaption></figure></div>
+        <div class="dwg-body">
+          <p>An diesem Brett üben Azubis Rohrarbeiten und die Montage von Kältekomponenten. Der Zeichnungssatz hat eine Stückliste mit Positionsnummern, eine Ansicht mit allen Maßen und zwei Detailblätter.</p>
+          <dl class="data"><div><dt>Montageplatte</dt><dd>Spanplatte, 800 × 600 × 20 mm</dd></div><div><dt>Rohr</dt><dd>Kupfer, 10 mm und 6 mm</dd></div><div><dt>Bauteile</dt><dd>Magnetventil Danfoss EVR 3, Expansionsventil Danfoss TE 2, Niederdruckschalter Danfoss auf Konsole, Schraderventil 7/16″ UNF, zwei T-Stücke 10/6/10</dd></div></dl>
+          <p class="pdf"><a href="downloads/gp1-uebungsbrett.pdf" type="application/pdf">Zeichnung als PDF</a> <span>4 Blätter, 269 KB</span></p>
+        </div>
+      </article>
+      <div class="more">
+        <h3 class="more-title">Geplante Stücke</h3>
+        <div class="entries">
+          <div class="entry">
+            <div class="entry-head"><h4>Verteilerbalken ohne Fittinge</h4><p class="state">Erstes Lehrjahr</p></div>
+            <div class="entry-body"><p>Ein Sammelrohr mit drei Abgängen. Die Abgänge werden ausgehalst und die Verbindungen aufgeweitet, ohne T-Stücke und Muffen.</p></div>
+          </div>
+          <div class="entry">
+            <div class="entry-head"><h4>Kältemittelverteiler</h4><p class="state">Bis Teil 1</p></div>
+            <div class="entry-body"><p>Ein Verteilerkopf mit vier gleich langen Einspritzrohren, wie vor einem Lamellenverdampfer. Die Azubis sehen, warum alle Rohre gleich lang sein müssen.</p></div>
+          </div>
+          <div class="entry">
+            <div class="entry-head"><h4>Flüssigkeitsabscheider</h4><p class="state">Nach Teil 1</p></div>
+            <div class="entry-body"><p>Ein Behälter aus Kupferrohr. Der Austritt läuft über ein U-Rohr mit einer kleinen Ölbohrung im Bogen. Der Abscheider hält flüssiges Kältemittel vom Verdichter fern, das Öl kommt über die Bohrung trotzdem zurück.</p></div>
+          </div>
+          <div class="entry">
+            <div class="entry-head"><h4>Lamellen-Wärmeübertrager</h4><p class="state">Nach Teil 1</p></div>
+            <div class="entry-body"><p>Zwei Haarnadelrohre mit aufgeschobenen Aluminiumlamellen. Die Rückbögen werden gelötet. So ist ein Lamellenverdampfer aufgebaut.</p></div>
+          </div>
+          <div class="entry">
+            <div class="entry-head"><h4>Rohrwendel</h4><p class="state">Nach Teil 1</p></div>
+            <div class="entry-body"><p>Kupferrohr, gleichmäßig als Wendel über einen Dorn gebogen, wie in einem Speicher zur Wärmerückgewinnung. Eine schwierige Biegearbeit mit gleicher Steigung über alle Windungen.</p></div>
+          </div>
+          <div class="entry">
+            <div class="entry-head"><h4>Wärmerohr</h4><p class="state">Bis Teil 2</p></div>
+            <div class="entry-body"><p>Ein Kupferrohr mit etwas Wasser unter Vakuum, abgequetscht und zugelötet. Es zeigt Verdampfen und Verflüssigen ohne Verdichter. Die Azubis üben Evakuieren und Abquetschen.</p></div>
+          </div>
+          <div class="entry">
+            <div class="entry-head"><h4>Rohrbündel-Wärmeübertrager</h4><p class="state">Bis Teil 2</p></div>
+            <div class="entry-body"><p>Drei Rohre in einem Mantel, aufgebaut wie ein wassergekühlter Verflüssiger. Die Steigerung zum Rohr-in-Rohr-Wärmetauscher aus dem ersten Lehrjahr.</p></div>
+          </div>
+          <div class="entry">
+            <div class="entry-head"><h4>Saugleitung mit Ölhebebogen</h4><p class="state">Bis Teil 2</p></div>
+            <div class="entry-body"><p>Eine Steigleitung mit Ölhebebogen, Gefälle zum Verdichter und einer Rohrschleife gegen Schwingungen. Die Azubis lernen, Leitungen so zu führen, dass das Öl zurückkommt.</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="more">
+        <h3 class="more-title">Werkzeuge und Schulung</h3>
+        <div class="tools">
+        <article class="dwg tool" id="ri-de" aria-labelledby="h-ri-de">
+          <div class="dwg-head">
+            <h4 id="h-ri-de">R&amp;I-Symbolbibliothek für draw.io</h4>
+            <p class="state">Version 4, Dezember 2026</p>
+          </div>
+          <div class="symbols"><figure class="symgroup"><figcaption>Kälte nach DIN EN 1861</figcaption><ul class="symgrid"><li><span class="sym"><img src="drawings/symbole/k-verdichter.svg" width="136" height="79" alt="" loading="lazy" decoding="async"></span><span class="sym-name">Verdichter, halbhermetisch</span></li><li><span class="sym"><img src="drawings/symbole/k-rippenrohr.svg" width="117" height="60" alt="" loading="lazy" decoding="async"></span><span class="sym-name">Rippenrohr-Wärme&shy;austauscher</span></li><li><span class="sym"><img src="drawings/symbole/k-platten-wt.svg" width="98" height="60" alt="" loading="lazy" decoding="async"></span><span class="sym-name">Platten&shy;wärme&shy;austauscher</span></li><li><span class="sym"><img src="drawings/symbole/k-abscheider.svg" width="79" height="79" alt="" loading="lazy" decoding="async"></span><span class="sym-name">Abscheider</span></li><li><span class="sym"><img src="drawings/symbole/k-oelabscheider.svg" width="79" height="79" alt="" loading="lazy" decoding="async"></span><span class="sym-name">Öl&shy;abscheider mit Schwimmer</span></li><li><span class="sym"><img src="drawings/symbole/k-filtertrockner.svg" width="98" height="42" alt="" loading="lazy" decoding="async"></span><span class="sym-name">Filter&shy;trockner</span></li><li><span class="sym"><img src="drawings/symbole/k-magnetventil.svg" width="60" height="60" alt="" loading="lazy" decoding="async"></span><span class="sym-name">Magnetventil</span></li><li><span class="sym"><img src="drawings/symbole/k-sicherheitsventil.svg" width="42" height="79" alt="" loading="lazy" decoding="async"></span><span class="sym-name">Sicherheits&shy;ventil</span></li></ul></figure><figure class="symgroup"><figcaption>Heizung und Kaltwasser</figcaption><ul class="symgrid"><li><span class="sym"><img src="drawings/symbole/h-heizkessel.svg" width="79" height="79" alt="" loading="lazy" decoding="async"></span><span class="sym-name">Heizkessel</span></li><li><span class="sym"><img src="drawings/symbole/h-waermepumpe.svg" width="117" height="79" alt="" loading="lazy" decoding="async"></span><span class="sym-name">Wärmepumpe</span></li><li><span class="sym"><img src="drawings/symbole/h-kaltwassersatz.svg" width="117" height="79" alt="" loading="lazy" decoding="async"></span><span class="sym-name">Kaltwasser&shy;satz</span></li><li><span class="sym"><img src="drawings/symbole/h-pufferspeicher.svg" width="54" height="92" alt="" loading="lazy" decoding="async"></span><span class="sym-name">Puffer&shy;speicher</span></li><li><span class="sym"><img src="drawings/symbole/h-umwaelzpumpe.svg" width="42" height="42" alt="" loading="lazy" decoding="async"></span><span class="sym-name">Umwälz&shy;pumpe, drehzahl&shy;geregelt</span></li><li><span class="sym"><img src="drawings/symbole/h-dreiwegemischer.svg" width="98" height="79" alt="" loading="lazy" decoding="async"></span><span class="sym-name">Dreiwege&shy;mischer mit Motor</span></li><li><span class="sym"><img src="drawings/symbole/h-ausdehnungsgefaess.svg" width="42" height="79" alt="" loading="lazy" decoding="async"></span><span class="sym-name">Membran-Ausdehnungs&shy;gefäß</span></li><li><span class="sym"><img src="drawings/symbole/h-heizkoerper.svg" width="60" height="42" alt="" loading="lazy" decoding="async"></span><span class="sym-name">Heizkörper</span></li></ul></figure><figure class="symgroup"><figcaption>Pneumatik und Hydraulik nach DIN ISO 1219</figcaption><ul class="symgrid"><li><span class="sym"><img src="drawings/symbole/p-kompressor.svg" width="92" height="92" alt="" loading="lazy" decoding="async"></span><span class="sym-name">Kompressor</span></li><li><span class="sym"><img src="drawings/symbole/p-druckluftbehaelter.svg" width="34" height="64" alt="" loading="lazy" decoding="async"></span><span class="sym-name">Druckluft&shy;behälter</span></li><li><span class="sym"><img src="drawings/symbole/p-5-2-wegeventil.svg" width="125" height="64" alt="" loading="lazy" decoding="async"></span><span class="sym-name">5/2-Wegeventil, Magnet</span></li><li><span class="sym"><img src="drawings/symbole/p-4-3-wegeventil.svg" width="155" height="64" alt="" loading="lazy" decoding="async"></span><span class="sym-name">4/3-Wegeventil, Hebel</span></li><li><span class="sym"><img src="drawings/symbole/p-zylinder-doppelt.svg" width="155" height="64" alt="" loading="lazy" decoding="async"></span><span class="sym-name">Zylinder, doppelt&shy;wirkend</span></li><li><span class="sym"><img src="drawings/symbole/p-zylinder-einfach.svg" width="155" height="64" alt="" loading="lazy" decoding="async"></span><span class="sym-name">Zylinder, einfach&shy;wirkend</span></li><li><span class="sym"><img src="drawings/symbole/p-drosselrueckschlag.svg" width="64" height="64" alt="" loading="lazy" decoding="async"></span><span class="sym-name">Drossel&shy;rückschlag&shy;ventil</span></li><li><span class="sym"><img src="drawings/symbole/p-wechselventil.svg" width="94" height="64" alt="" loading="lazy" decoding="async"></span><span class="sym-name">Wechsel&shy;ventil (ODER)</span></li></ul></figure></div>
+          <div class="dwg-body">
+            <p>Drei Bibliotheken für draw.io: Kälte nach DIN EN 1861, Heizung und Kaltwasser sowie Pneumatik und Hydraulik nach DIN ISO 1219. Alle Symbole habe ich selbst gezeichnet. Dazu kommen Beispiel-Fließbilder, zum Beispiel eine NH<sub>3</sub>-Pumpenumlaufanlage mit Heißgasabtauung, und A3-Vorlagen mit Schriftfeld.</p>
+            <dl class="data"><div><dt>Lizenz</dt><dd><a href="https://creativecommons.org/licenses/by/4.0/deed.de" rel="license">CC BY 4.0</a>, Namensnennung: Johannes Hermges</dd></div></dl>
+            <p class="pdf"><a href="downloads/ri-symbolbibliothek-v4.zip" type="application/zip" download>Bibliothek als ZIP</a> <span>für draw.io, 2,8 MB</span></p>
+          </div>
+        </article>
+        <article class="dwg tool" id="logph-de" aria-labelledby="h-logph-de">
+          <div class="dwg-head">
+            <h4 id="h-logph-de">log p,h-Rechner</h4>
+            <p class="state">Prototyp</p>
+          </div>
+          <div class="plates"><figure class="plate render"><img src="drawings/logph-rechner.jpg" width="1256" height="647" alt="Bildschirmfoto des Rechners mit dem log p,h-Diagramm von Ammoniak und einem eingezeichneten Kreisprozess" loading="lazy" decoding="async"><figcaption>R717 mit −10 °C Verdampfung und 35 °C Verflüssigung</figcaption></figure></div>
+          <div class="dwg-body">
+            <p>Ein Web-Rechner für den einstufigen Kältekreis. Sie geben Verdampfung, Verflüssigung, Überhitzung und Unterkühlung ein. Der Rechner zeichnet den Prozess sofort ins log p,h-Diagramm und berechnet die Kennwerte. Zehn Kältemittel, zum Beispiel R717, R744, R290, R134a und R1234yf. Die Stoffdaten kommen aus CoolProp.</p>
+            
+            <p class="pdf"><a href="logph-rechner.html">Rechner öffnen</a> <span>läuft im Browser, ohne Anmeldung</span></p>
+          </div>
+        </article>
+        <article class="dwg tool" id="nh3-de" aria-labelledby="h-nh3-de">
+          <div class="dwg-head">
+            <h4 id="h-nh3-de">Schulung: Ammoniak als Kältemittel</h4>
+            <p class="state">Folien fertig</p>
+          </div>
+          
+          <div class="dwg-body">
+            <p>Zwei Fassungen: eine Betreiberschulung für Haustechniker, etwa 1 Stunde, und eine Vertiefung für Azubis, etwa 4 Stunden, mit Quizrunden und Abschlusstest. Leitsatz: Respekt ja, Panik nein. Meine vier Regeln bei einer Leckage: nie allein, Maske immer dabei, keinen Helden spielen, und wenn Haut oder Augen brennen: raus.</p>
+            
+            
+          </div>
+        </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="projekte" aria-labelledby="h-projekte">
+      <div class="block-head"><h2 id="h-projekte">Projekte</h2><p>Diese Projekte konstruiere ich zurzeit. Die Bilder zeigen den Stand der 3D-Modelle. Die Zeichnungen lade ich hoch, wenn sie fertig sind.</p></div>
+      
+      <article class="dwg" id="werkbank" aria-labelledby="h-werkbank">
+        <div class="dwg-head">
+          <h3 id="h-werkbank">Werkbank mit Klappbeinen</h3>
+          <p class="state">In Konstruktion</p>
+        </div>
+        <div class="plates"><figure class="plate render"><img src="drawings/werkbank-iso.jpg" width="1336" height="1511" alt="3D-Modell der Werkbank mit Platte und vier Beinen" loading="lazy" decoding="async"><figcaption>Modell in FreeCAD: Ansicht von oben</figcaption></figure><figure class="plate render"><img src="drawings/werkbank-unten.jpg" width="1366" height="1320" alt="3D-Modell der Werkbank von unten mit Alu-Rahmen, Beinen und schrägen Kniehebel-Streben" loading="lazy" decoding="async"><figcaption>Ansicht von unten: Beine und Kniehebel-Streben</figcaption></figure></div>
+        <div class="dwg-body">
+          <p>Die Werkbank lässt sich flach zusammenklappen. Der Rahmen ist aus item-Profil 30×30, die Platte aus Birke-Multiplex 15 mm. Kniehebel-Streben verriegeln die Beine 3° über dem Totpunkt. Eingeklappt ist die Werkbank nur 45 mm hoch.</p>
+          <dl class="data"><div><dt>Maße</dt><dd>1000 × 600 mm, Höhe 800–900 mm</dd></div><div><dt>Traglast</dt><dd>150 kg</dd></div><div><dt>Software</dt><dd>FreeCAD</dd></div></dl>
+        </div>
+      </article>
+      <article class="dwg" id="kabelbox" aria-labelledby="h-kabelbox">
+        <div class="dwg-head">
+          <h3 id="h-kabelbox">Kabelbox mit Längenmessung</h3>
+          <p class="state">In Konstruktion</p>
+        </div>
+        <div class="plates"><figure class="plate render"><img src="drawings/kabelbox-iso.jpg" width="1600" height="1012" alt="3D-Modell der Kabelbox mit fünf kupferfarbenen Spulen, blauen Messköpfen und Schneidern in einer durchsichtigen Eurobox" loading="lazy" decoding="async"><figcaption>3D-Modell, Version 2.3: fünf Spulen, Messköpfe und Schneider in der Eurobox</figcaption></figure><figure class="plate render"><img src="drawings/kabelbox-schneider.jpg" width="1600" height="978" alt="Nahansicht der Kabelbox mit Messköpfen, Schneidern und Adern, die vorn herauskommen" loading="lazy" decoding="async"><figcaption>Vorn: Die Adern kommen durch Messkopf und Schneider nach außen</figcaption></figure></div>
+        <div class="dwg-body">
+          <p>Eine Eurobox mit fünf Kanälen für Einzeladern. Ein Messrad misst jede Ader. Der Schnitt bucht die Länge auf den Auftrag. Ein ESP32 sendet die Buchung an mein Handy und an meine Buchungssoftware.</p>
+          <dl class="data"><div><dt>Gehäuse</dt><dd>Eurobox 800 × 600 mm, 320 oder 420 mm hoch</dd></div><div><dt>Spulen</dt><dd>In Kassetten, die man herausheben kann, ohne etwas abzubauen</dd></div><div><dt>Elektronik</dt><dd>ESP32, Drehgeber am Messrad, LiFePO4-Akku</dd></div><div><dt>Fertigung</dt><dd>3D-Druck in PETG auf Bambu Lab P1S, Alu-Profil 20 × 20, Ganter-Normteile</dd></div></dl>
+        </div>
+      </article>
+    </section>
+
+    <section class="block" id="kontakt" aria-labelledby="h-kontakt">
+      <div class="block-head"><h2 id="h-kontakt">Kontakt</h2></div>
+      <div class="contact">
+        <div class="c-sig">
+          <h3>Digitale Unterschrift (OpenPGP)</h3>
+          <p class="note">Fingerabdruck meines Schlüssels</p>
+          <div class="fpr-line">
+            <span class="fpr" id="fpr-de"><span>7E00 9255 2068 AC9F 6C9B</span> <span>018E 6EFB 0B4B F212 FB50</span></span>
+            <button class="copy" type="button" data-copy="7E0092552068AC9F6C9B018E6EFB0B4BF212FB50" aria-controls="fpr-de" data-label="Kopieren" data-done="Kopiert" data-fallback="Markiert, Strg+C drücken">Kopieren</button>
+          </div>
+          <p class="note">Wichtige Mails unterschreibe ich mit diesem Schlüssel. Eine unterschriebene Mail von mir enthält meinen öffentlichen Schlüssel. Ihr Mailprogramm zeigt den Fingerabdruck dieses Schlüssels. Stimmt er mit dem Fingerabdruck auf dieser Seite überein, ist die Mail von mir und unverändert.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block thanks" aria-labelledby="h-thanks-de">
+      <div class="block-head"><h2 id="h-thanks-de">Danke</h2><p>Ein besonderer Dank geht an Dirk Köllen, den Chef von Apparaco Sondermaschinenbau. Er ist ein toller Mensch und eine große Inspiration in meinem Leben. Bei ihm hatte ich die Chance, mehr und mehr zu lernen, und ich sehe ihn als meinen Mentor. Danke, Dirk, für alles.</p></div>
+    </section>
+
+    <footer class="foot">
+      <p>© 2026 Johannes Hermges. Zeichnungen der Übungsstücke unter CC BY 4.0.</p>
+      <p>Stand: Dezember 2026</p>
+      <p class="privacy">Datenschutz: Diese Seite setzt keine Cookies und lädt nichts von fremden Servern. Ihre Sprachwahl und Ihre Eingaben im log p,h-Rechner speichert nur Ihr Browser. Der Hoster GitHub speichert aus Sicherheitsgründen die IP-Adressen der Besucher.</p>
+    </footer>
+  </div>
+</div>
+
+<script>
+(function () {
+  var blocks = document.querySelectorAll('[data-lang]');
+  var switches = document.querySelectorAll('[data-set-lang]');
+  function setLang(lang, remember) {
+    blocks.forEach(function (el) { el.hidden = el.getAttribute('data-lang') !== lang; });
+    switches.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-set-lang') === lang ? 'true' : 'false'); });
+    document.documentElement.lang = lang;
+    if (remember) { try { localStorage.setItem('lang', lang); } catch (e) {} }
+  }
+  var start = 'en';
+  var browserDe = ((navigator.language || '') + '').toLowerCase().indexOf('de') === 0;
+  try {
+    var saved = localStorage.getItem('lang');
+    if (saved === 'de' || saved === 'en') { start = saved; } else if (browserDe) { start = 'de'; }
+  } catch (e) { if (browserDe) { start = 'de'; } }
+  setLang(start, false);
+  document.querySelectorAll('a.mail-link').forEach(function (a) {
+    var u = (a.getAttribute('data-u') || '').split('').reverse().join('');
+    var d = (a.getAttribute('data-d') || '').split('').reverse().join('');
+    if (!u || !d) { return; }
+    a.href = 'mailto:' + u + '@' + d;
+    a.textContent = u + '@' + d;
+  });
+  switches.forEach(function (b) {
+    b.addEventListener('click', function () { setLang(b.getAttribute('data-set-lang'), true); });
+  });
+  function selectText(el) {
+    try { var r = document.createRange(); r.selectNodeContents(el); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); } catch (e) {}
+  }
+  document.querySelectorAll('button.copy').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var text = btn.getAttribute('data-copy');
+      var target = document.getElementById(btn.getAttribute('aria-controls'));
+      var label = btn.getAttribute('data-label');
+      var reset = function () { setTimeout(function () { btn.textContent = label; }, 1800); };
+      var fallback = function () { selectText(target); btn.textContent = btn.getAttribute('data-fallback'); reset(); };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { btn.textContent = btn.getAttribute('data-done'); reset(); }, fallback);
+      } else { fallback(); }
+    });
+  });
+})();
+</script>
+
+</body></html>
