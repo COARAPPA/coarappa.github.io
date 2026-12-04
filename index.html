@@ -127,6 +127,8 @@ a:hover { text-decoration-thickness: 2px; color: var(--accent); }
 .pdf a { font-weight: 500; }
 .pdf span { color: var(--graphite); font-size: 0.9375rem; }
 
+.dwg-sub { margin-top: 2.25rem; padding-top: 1.5rem; border-top: 1px dashed var(--grid); }
+.dwg-sub .dwg-head h4 { font-family: var(--cond); font-weight: 500; font-size: 1.25rem; line-height: 1.15; }
 /* Kenndaten */
 .data { max-width: 44rem; border-bottom: 1px solid var(--grid); }
 .data > div { display: grid; grid-template-columns: minmax(7rem, 9rem) minmax(0, 1fr); gap: 1rem; padding-block: 0.45rem; border-top: 1px solid var(--grid); }
@@ -257,18 +259,7 @@ button.copy:hover { text-decoration-thickness: 2px; color: var(--accent); }
           <p class="pdf"><a href="downloads/lj1-waermetauscher.pdf" type="application/pdf">Drawing as PDF</a> <span>3 sheets, 174 KB</span></p>
         </div>
       </article>
-      <article class="dwg" id="gp1-verdampfer-en" aria-labelledby="h-gp1-verdampfer-en">
-        <div class="dwg-head">
-          <h3 id="h-gp1-verdampfer-en">Evaporator for the practice board</h3>
-          <p class="state">Version 0.1, July 2026, 3 sheets</p>
-        </div>
-        <div class="plates"><figure class="plate"><img src="drawings/gp1-verdampfer-isometrie.png" width="883" height="1084" alt="Isometric view of the evaporator coil on its bracket" loading="lazy" decoding="async"><figcaption>Sheet 1: isometric view</figcaption></figure><figure class="plate"><img src="drawings/gp1-verdampfer-masse.png" width="1150" height="861" alt="Evaporator coil with dimensions 90, 100, 185 and 25 mm and the bending radius" loading="lazy" decoding="async"><figcaption>Sheet 2: view with dimensions</figcaption></figure></div>
-        <div class="dwg-body">
-          <p>A coil from copper pipe. Apprentices bend it with the bending tool to the dimensions in the drawing. A bracket from flat steel holds the coil on the board.</p>
-          
-          <p class="pdf"><a href="downloads/gp1-verdampfer.pdf" type="application/pdf">Drawing as PDF</a> <span>3 sheets, 126 KB</span></p>
-        </div>
-      </article>
+      
       <article class="dwg" id="gp1-brett-en" aria-labelledby="h-gp1-brett-en">
         <div class="dwg-head">
           <h3 id="h-gp1-brett-en">Practice board for the journeyman exam, part 1</h3>
@@ -279,6 +270,16 @@ button.copy:hover { text-decoration-thickness: 2px; color: var(--accent); }
           <p>Apprentices practise pipe work and the installation of refrigeration components on this board. The drawing set has a parts list with item numbers, a view with all dimensions and two detail sheets.</p>
           <dl class="data"><div><dt>Base plate</dt><dd>Chipboard, 800 × 600 × 20 mm</dd></div><div><dt>Pipe</dt><dd>Copper, 10 mm and 6 mm</dd></div><div><dt>Components</dt><dd>Solenoid valve Danfoss EVR 3, expansion valve Danfoss TE 2, low-pressure switch Danfoss on a bracket, Schrader valve 7/16″ UNF, two T-pieces 10/6/10</dd></div></dl>
           <p class="pdf"><a href="downloads/gp1-uebungsbrett.pdf" type="application/pdf">Drawing as PDF</a> <span>4 sheets, 269 KB</span></p>
+        </div>
+      
+        <div class="dwg-sub">
+          <div class="dwg-head"><h4>Part of it: evaporator</h4><p class="state">Version 0.1, July 2026, 3 sheets</p></div>
+          <div class="plates"><figure class="plate"><img src="drawings/gp1-verdampfer-isometrie.png" width="883" height="1084" alt="Isometric view of the evaporator coil on its bracket" loading="lazy" decoding="async"><figcaption>Sheet 1: isometric view</figcaption></figure><figure class="plate"><img src="drawings/gp1-verdampfer-masse.png" width="1150" height="861" alt="Evaporator coil with dimensions 90, 100, 185 and 25 mm and the bending radius" loading="lazy" decoding="async"><figcaption>Sheet 2: view with dimensions</figcaption></figure></div>
+        <div class="dwg-body">
+          <p>A coil from copper pipe. Apprentices bend it with the bending tool to the dimensions in the drawing. A bracket from flat steel holds the coil on the board.</p>
+          
+          <p class="pdf"><a href="downloads/gp1-verdampfer.pdf" type="application/pdf">Drawing as PDF</a> <span>3 sheets, 126 KB</span></p>
+        </div>
         </div>
       </article>
       <div class="more">
@@ -319,7 +320,7 @@ button.copy:hover { text-decoration-thickness: 2px; color: var(--accent); }
         </div>
       </div>
       <div class="more">
-        <h3 class="more-title">Tools and training</h3>
+        <h3 class="more-title">Tools</h3>
         <div class="tools">
         <article class="dwg tool" id="ri-en" aria-labelledby="h-ri-en">
           <div class="dwg-head">
@@ -343,18 +344,6 @@ button.copy:hover { text-decoration-thickness: 2px; color: var(--accent); }
             <p>A web calculator for the single-stage refrigeration cycle. You enter evaporation, condensation, superheat and subcooling. The calculator draws the cycle in the log p,h diagram at once and calculates the key values. Ten refrigerants, for example R717, R744, R290, R134a and R1234yf. The property data comes from CoolProp.</p>
             
             <p class="pdf"><a href="logph-rechner.html">Open the calculator</a> <span>runs in your browser, no sign-up</span></p>
-          </div>
-        </article>
-        <article class="dwg tool" id="nh3-en" aria-labelledby="h-nh3-en">
-          <div class="dwg-head">
-            <h4 id="h-nh3-en">Training: ammonia as a refrigerant</h4>
-            <p class="state">Slides done</p>
-          </div>
-          
-          <div class="dwg-body">
-            <p>Two versions: a training for the building technicians who operate the systems, approximately 1 hour, and an in-depth course for apprentices, approximately 4 hours, with quiz rounds and a final test. Motto: respect yes, panic no. My four rules for a leak: never alone, always have the mask with you, do not play the hero, and if your skin or eyes burn, get out.</p>
-            
-            
           </div>
         </article>
         </div>
@@ -404,7 +393,7 @@ button.copy:hover { text-decoration-thickness: 2px; color: var(--accent); }
     </section>
 
     <section class="block thanks" aria-labelledby="h-thanks-en">
-      <div class="block-head"><h2 id="h-thanks-en">Thank you</h2><p>A special thank you goes to Dirk Köllen, the head of Apparaco Sondermaschinenbau. He is a great person and a big inspiration in my life. With him, I had the chance to learn more and more, and I see him as my mentor. Thank you, Dirk, for everything.</p></div>
+      <div class="block-head"><h2 id="h-thanks-en">Thank you</h2><p>A special thank you goes to Dirk Köllen. He is a great person and a big inspiration in my life. With him, I had the chance to learn more and more, and I see him as my mentor. Thank you, Dirk, for everything.</p></div>
     </section>
 
     <footer class="foot">
@@ -458,18 +447,7 @@ button.copy:hover { text-decoration-thickness: 2px; color: var(--accent); }
           <p class="pdf"><a href="downloads/lj1-waermetauscher.pdf" type="application/pdf">Zeichnung als PDF</a> <span>3 Blätter, 174 KB</span></p>
         </div>
       </article>
-      <article class="dwg" id="gp1-verdampfer-de" aria-labelledby="h-gp1-verdampfer-de">
-        <div class="dwg-head">
-          <h3 id="h-gp1-verdampfer-de">Verdampfer für das Übungsbrett</h3>
-          <p class="state">Version 0.1, Juli 2026, 3 Blätter</p>
-        </div>
-        <div class="plates"><figure class="plate"><img src="drawings/gp1-verdampfer-isometrie.png" width="883" height="1084" alt="Isometrie der Verdampferschlange auf ihrem Halter" loading="lazy" decoding="async"><figcaption>Blatt 1: Isometrie</figcaption></figure><figure class="plate"><img src="drawings/gp1-verdampfer-masse.png" width="1150" height="861" alt="Verdampferschlange mit den Maßen 90, 100, 185 und 25 mm und dem Biegeradius" loading="lazy" decoding="async"><figcaption>Blatt 2: Ansicht mit Maßen</figcaption></figure></div>
-        <div class="dwg-body">
-          <p>Eine Rohrschlange aus Kupferrohr. Azubis biegen sie mit der Biegezange nach den Maßen der Zeichnung. Ein Halter aus Flachstahl hält die Schlange am Brett.</p>
-          
-          <p class="pdf"><a href="downloads/gp1-verdampfer.pdf" type="application/pdf">Zeichnung als PDF</a> <span>3 Blätter, 126 KB</span></p>
-        </div>
-      </article>
+      
       <article class="dwg" id="gp1-brett-de" aria-labelledby="h-gp1-brett-de">
         <div class="dwg-head">
           <h3 id="h-gp1-brett-de">Übungsbrett für die Gesellenprüfung Teil 1</h3>
@@ -480,6 +458,16 @@ button.copy:hover { text-decoration-thickness: 2px; color: var(--accent); }
           <p>An diesem Brett üben Azubis Rohrarbeiten und die Montage von Kältekomponenten. Der Zeichnungssatz hat eine Stückliste mit Positionsnummern, eine Ansicht mit allen Maßen und zwei Detailblätter.</p>
           <dl class="data"><div><dt>Montageplatte</dt><dd>Spanplatte, 800 × 600 × 20 mm</dd></div><div><dt>Rohr</dt><dd>Kupfer, 10 mm und 6 mm</dd></div><div><dt>Bauteile</dt><dd>Magnetventil Danfoss EVR 3, Expansionsventil Danfoss TE 2, Niederdruckschalter Danfoss auf Konsole, Schraderventil 7/16″ UNF, zwei T-Stücke 10/6/10</dd></div></dl>
           <p class="pdf"><a href="downloads/gp1-uebungsbrett.pdf" type="application/pdf">Zeichnung als PDF</a> <span>4 Blätter, 269 KB</span></p>
+        </div>
+      
+        <div class="dwg-sub">
+          <div class="dwg-head"><h4>Dazu gehört: Verdampfer</h4><p class="state">Version 0.1, Juli 2026, 3 Blätter</p></div>
+          <div class="plates"><figure class="plate"><img src="drawings/gp1-verdampfer-isometrie.png" width="883" height="1084" alt="Isometrie der Verdampferschlange auf ihrem Halter" loading="lazy" decoding="async"><figcaption>Blatt 1: Isometrie</figcaption></figure><figure class="plate"><img src="drawings/gp1-verdampfer-masse.png" width="1150" height="861" alt="Verdampferschlange mit den Maßen 90, 100, 185 und 25 mm und dem Biegeradius" loading="lazy" decoding="async"><figcaption>Blatt 2: Ansicht mit Maßen</figcaption></figure></div>
+        <div class="dwg-body">
+          <p>Eine Rohrschlange aus Kupferrohr. Azubis biegen sie mit der Biegezange nach den Maßen der Zeichnung. Ein Halter aus Flachstahl hält die Schlange am Brett.</p>
+          
+          <p class="pdf"><a href="downloads/gp1-verdampfer.pdf" type="application/pdf">Zeichnung als PDF</a> <span>3 Blätter, 126 KB</span></p>
+        </div>
         </div>
       </article>
       <div class="more">
@@ -520,7 +508,7 @@ button.copy:hover { text-decoration-thickness: 2px; color: var(--accent); }
         </div>
       </div>
       <div class="more">
-        <h3 class="more-title">Werkzeuge und Schulung</h3>
+        <h3 class="more-title">Werkzeuge</h3>
         <div class="tools">
         <article class="dwg tool" id="ri-de" aria-labelledby="h-ri-de">
           <div class="dwg-head">
@@ -544,18 +532,6 @@ button.copy:hover { text-decoration-thickness: 2px; color: var(--accent); }
             <p>Ein Web-Rechner für den einstufigen Kältekreis. Sie geben Verdampfung, Verflüssigung, Überhitzung und Unterkühlung ein. Der Rechner zeichnet den Prozess sofort ins log p,h-Diagramm und berechnet die Kennwerte. Zehn Kältemittel, zum Beispiel R717, R744, R290, R134a und R1234yf. Die Stoffdaten kommen aus CoolProp.</p>
             
             <p class="pdf"><a href="logph-rechner.html">Rechner öffnen</a> <span>läuft im Browser, ohne Anmeldung</span></p>
-          </div>
-        </article>
-        <article class="dwg tool" id="nh3-de" aria-labelledby="h-nh3-de">
-          <div class="dwg-head">
-            <h4 id="h-nh3-de">Schulung: Ammoniak als Kältemittel</h4>
-            <p class="state">Folien fertig</p>
-          </div>
-          
-          <div class="dwg-body">
-            <p>Zwei Fassungen: eine Betreiberschulung für Haustechniker, etwa 1 Stunde, und eine Vertiefung für Azubis, etwa 4 Stunden, mit Quizrunden und Abschlusstest. Leitsatz: Respekt ja, Panik nein. Meine vier Regeln bei einer Leckage: nie allein, Maske immer dabei, keinen Helden spielen, und wenn Haut oder Augen brennen: raus.</p>
-            
-            
           </div>
         </article>
         </div>
@@ -605,7 +581,7 @@ button.copy:hover { text-decoration-thickness: 2px; color: var(--accent); }
     </section>
 
     <section class="block thanks" aria-labelledby="h-thanks-de">
-      <div class="block-head"><h2 id="h-thanks-de">Danke</h2><p>Ein besonderer Dank geht an Dirk Köllen, den Chef von Apparaco Sondermaschinenbau. Er ist ein toller Mensch und eine große Inspiration in meinem Leben. Bei ihm hatte ich die Chance, mehr und mehr zu lernen, und ich sehe ihn als meinen Mentor. Danke, Dirk, für alles.</p></div>
+      <div class="block-head"><h2 id="h-thanks-de">Danke</h2><p>Ein besonderer Dank geht an Dirk Köllen. Er ist ein toller Mensch und eine große Inspiration in meinem Leben. Bei ihm hatte ich die Chance, mehr und mehr zu lernen, und ich sehe ihn als meinen Mentor. Danke, Dirk, für alles.</p></div>
     </section>
 
     <footer class="foot">
