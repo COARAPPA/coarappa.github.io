@@ -153,6 +153,11 @@ a:hover { text-decoration-thickness: 2px; color: var(--accent); }
 /* Dank */
 .thanks .block-head { margin-bottom: 0; }
 .thanks .block-head p { color: var(--ink); font-size: clamp(1.1875rem, 1rem + 0.6vw, 1.4375rem); line-height: 1.5; max-width: 50ch; }
+.thanks-body { grid-column: 5 / span 7; }
+.quote { margin: 0 0 2rem; padding-left: 1.25rem; border-left: 2px solid var(--ink); }
+.quote .la { font-style: italic; color: var(--ink); font-size: clamp(1.1875rem, 1rem + 0.6vw, 1.4375rem); line-height: 1.5; margin: 0; max-width: 50ch; }
+.thanks .block-head .quote .tr { color: var(--graphite); font-size: 1rem; line-height: 1.55; margin: 0.75rem 0 0; max-width: 56ch; }
+.quote cite { display: block; font-style: normal; font-size: 0.875rem; color: var(--graphite); margin-top: 0.5rem; }
 
 /* Kontakt */
 .contact { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); row-gap: 2.5rem; }
@@ -183,7 +188,7 @@ button.copy:hover { text-decoration-thickness: 2px; color: var(--accent); }
   .symgrid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 @media (max-width: 48rem) {
-  .block-head h2, .block-head > p, .block-lead, .entry-head, .entry-body, .contact .c-mail, .contact .c-sig { grid-column: 1 / -1; }
+  .block-head h2, .block-head > p, .block-lead, .entry-head, .entry-body, .contact .c-mail, .contact .c-sig, .thanks-body { grid-column: 1 / -1; }
   .plates { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 34rem) {
@@ -228,7 +233,7 @@ button.copy:hover { text-decoration-thickness: 2px; color: var(--accent); }
       <div class="hero-text">
         <h1 id="name-en">Johannes Hermges</h1>
         <p class="role">Mechatronics technician for refrigeration<br><span>Master craftsman candidate, refrigeration systems</span></p>
-        <p class="intro">I did maintenance and repairs on industrial refrigeration systems with ammonia and CO<sub>2</sub>. I also worked on special-purpose machines. For refrigeration apprentices, I draw practice pieces in Autodesk Fusion. Other trainers can use them for free. In my workshop, I build tools and fixtures for my work.</p>
+        <p class="intro">I did maintenance and repairs on industrial refrigeration systems with ammonia and CO<sub>2</sub>. I also work in special-purpose machine building. For refrigeration apprentices, I draw practice pieces in Autodesk Fusion. Other trainers can use them for free. In my workshop, I build tools and fixtures for my work.</p>
       </div>
     </section>
 
@@ -377,7 +382,7 @@ button.copy:hover { text-decoration-thickness: 2px; color: var(--accent); }
     </section>
 
     <section class="block thanks" aria-labelledby="h-thanks-en">
-      <div class="block-head"><h2 id="h-thanks-en">Thank you</h2><p>A special thank you goes to D. K. He is a great person and a big inspiration in my life. With him, I had the chance to learn more and more, and I see him as my mentor. Thank you, D. K., for everything.</p></div>
+      <div class="block-head"><h2 id="h-thanks-en">Thank you</h2><div class="thanks-body"><blockquote class="quote"><p class="la" lang="la">Homo, qui erranti comiter monstrat viam,<br>quasi lumen de suo lumine accendat, facit.<br>Nihilo minus ipsi lucet, cum illi accenderit.</p><p class="tr">A person who kindly shows the way to someone who is lost lights another lamp from his own. His own lamp does not shine less because he lit the other one.</p><cite>Ennius, quoted by Cicero, De officiis I, 51</cite></blockquote><p>D. K. is a great person and a big inspiration in my life. With him, I had the chance to learn more and more, and I see him as my mentor. Thank you, D. K., for everything.</p></div></div>
     </section>
 
     <footer class="foot">
@@ -400,7 +405,7 @@ button.copy:hover { text-decoration-thickness: 2px; color: var(--accent); }
       <div class="hero-text">
         <h1 id="name-de">Johannes Hermges</h1>
         <p class="role">Mechatroniker für Kältetechnik<br><span>Meisterschüler Kälteanlagenbauer</span></p>
-        <p class="intro">Ich habe Industriekälteanlagen mit Ammoniak und CO<sub>2</sub> gewartet und repariert. Außerdem habe ich im Sondermaschinenbau gearbeitet. Für Azubis der Kältetechnik zeichne ich Übungsstücke in Autodesk Fusion. Andere Ausbilder können sie frei nutzen. In meiner Werkstatt baue ich Werkzeuge und Vorrichtungen für meine Arbeit.</p>
+        <p class="intro">Ich habe Industriekälteanlagen mit Ammoniak und CO<sub>2</sub> gewartet und repariert. Außerdem arbeite ich im Sondermaschinenbau. Für Azubis der Kältetechnik zeichne ich Übungsstücke in Autodesk Fusion. Andere Ausbilder können sie frei nutzen. In meiner Werkstatt baue ich Werkzeuge und Vorrichtungen für meine Arbeit.</p>
       </div>
     </section>
 
@@ -549,7 +554,7 @@ button.copy:hover { text-decoration-thickness: 2px; color: var(--accent); }
     </section>
 
     <section class="block thanks" aria-labelledby="h-thanks-de">
-      <div class="block-head"><h2 id="h-thanks-de">Danke</h2><p>Ein besonderer Dank geht an D. K. Er ist ein toller Mensch und eine große Inspiration in meinem Leben. Bei ihm hatte ich die Chance, mehr und mehr zu lernen, und ich sehe ihn als meinen Mentor. Danke, D. K., für alles.</p></div>
+      <div class="block-head"><h2 id="h-thanks-de">Danke</h2><div class="thanks-body"><blockquote class="quote"><p class="la" lang="la">Homo, qui erranti comiter monstrat viam,<br>quasi lumen de suo lumine accendat, facit.<br>Nihilo minus ipsi lucet, cum illi accenderit.</p><p class="tr">Wer einem Verirrten freundlich den Weg zeigt, zündet an seinem Licht ein anderes an. Sein eigenes Licht leuchtet darum nicht weniger.</p><cite>Ennius, zitiert bei Cicero, De officiis I, 51</cite></blockquote><p>D. K. ist ein toller Mensch und eine große Inspiration in meinem Leben. Bei ihm hatte ich die Chance, mehr und mehr zu lernen, und ich sehe ihn als meinen Mentor. Danke, D. K., für alles.</p></div></div>
     </section>
 
     <footer class="foot">
