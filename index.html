@@ -162,7 +162,7 @@ a:hover { text-decoration-thickness: 2px; color: var(--accent); }
 /* Kontakt */
 .contact { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); row-gap: 2.5rem; }
 .contact .c-mail { grid-column: 1 / span 4; }
-.contact .c-sig { grid-column: 1 / span 8; }
+.contact .c-sig { grid-column: 5 / span 8; }
 .mail { font-size: 1.125rem; font-weight: 500; margin-bottom: 0.5rem; }
 .contact h3 { font-family: var(--cond); font-weight: 500; font-size: 1.25rem; margin-bottom: 0.5rem; }
 .note { color: var(--graphite); max-width: 62ch; }
@@ -369,6 +369,7 @@ button.copy:hover { text-decoration-thickness: 2px; color: var(--accent); }
     <section class="block" id="contact" aria-labelledby="h-contact">
       <div class="block-head"><h2 id="h-contact">Contact</h2></div>
       <div class="contact">
+        <div class="c-mail"><h3>Email</h3><p class="mail"><a class="mail-link" href="#" data-u="apparaoc" data-d="em.notorp">coarappa (at) proton.me</a></p><p class="note">Write to me about the drawings, the practice pieces or the tools.</p></div>
         <div class="c-sig">
           <h3>Digital signature (OpenPGP)</h3>
           <p class="note">Fingerprint of my key</p>
@@ -541,6 +542,7 @@ button.copy:hover { text-decoration-thickness: 2px; color: var(--accent); }
     <section class="block" id="kontakt" aria-labelledby="h-kontakt">
       <div class="block-head"><h2 id="h-kontakt">Kontakt</h2></div>
       <div class="contact">
+        <div class="c-mail"><h3>E-Mail</h3><p class="mail"><a class="mail-link" href="#" data-u="apparaoc" data-d="em.notorp">coarappa (at) proton.me</a></p><p class="note">Schreiben Sie mir zu den Zeichnungen, den Übungsstücken oder den Werkzeugen.</p></div>
         <div class="c-sig">
           <h3>Digitale Unterschrift (OpenPGP)</h3>
           <p class="note">Fingerabdruck meines Schlüssels</p>
