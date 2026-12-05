@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' https://coarappa.goatcounter.com; connect-src https://coarappa.goatcounter.com; font-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Johannes Hermges</title>
 <meta name="description" content="Übungsstücke für Azubis der Kältetechnik: Zeichnungen, R&amp;I-Symbolbibliothek und Werkzeuge von Johannes Hermges, frei nutzbar unter CC BY 4.0.">
@@ -186,6 +186,7 @@ button.copy:hover { text-decoration-thickness: 2px; color: var(--accent); }
 
 /* Fuß */
 .foot { border-top: 1px solid var(--grid); padding-top: 1rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.4rem 2rem; color: var(--graphite); font-size: 0.875rem; }
+.foot .visits { font-variant-numeric: tabular-nums; }
 .foot .privacy { flex-basis: 100%; max-width: 78ch; }
 
 /* Schmale Bildschirme */
@@ -398,7 +399,8 @@ button.copy:hover { text-decoration-thickness: 2px; color: var(--accent); }
     <footer class="foot">
       <p>© 2026 Johannes Hermges. Drawings of the practice pieces under CC BY 4.0.</p>
       <p>Last update: December 2026</p>
-      <p class="privacy">Privacy: This page sets no cookies and loads nothing from other servers. Only your browser saves your language choice and your inputs in the log p,h calculator. The host GitHub stores the IP addresses of visitors for security reasons.</p>
+      <p class="visits">Visits: <span data-gc-total>–</span></p>
+      <p class="privacy">Privacy: This page sets no cookies. To count visits, it sends the page address, screen size, browser and language to GoatCounter (goatcounter.com), without the previous page. GoatCounter uses the IP address only to find the approximate country, does not store it and builds no visitor profiles. The servers are in Germany and Finland. Only your browser saves your language choice and your inputs in the log p,h calculator. The host GitHub stores the IP addresses of visitors for security reasons.</p>
     </footer>
   </div>
 
@@ -571,7 +573,8 @@ button.copy:hover { text-decoration-thickness: 2px; color: var(--accent); }
     <footer class="foot">
       <p>© 2026 Johannes Hermges. Zeichnungen der Übungsstücke unter CC BY 4.0.</p>
       <p>Stand: Dezember 2026</p>
-      <p class="privacy">Datenschutz: Diese Seite setzt keine Cookies und lädt nichts von fremden Servern. Ihre Sprachwahl und Ihre Eingaben im log p,h-Rechner speichert nur Ihr Browser. Der Hoster GitHub speichert aus Sicherheitsgründen die IP-Adressen der Besucher.</p>
+      <p class="visits">Besuche: <span data-gc-total>–</span></p>
+      <p class="privacy">Datenschutz: Diese Seite setzt keine Cookies. Zum Zählen der Besuche sendet sie Seitenadresse, Bildschirmgröße, Browser und Sprache an GoatCounter (goatcounter.com), ohne die vorherige Seite. GoatCounter nutzt die IP-Adresse nur, um das ungefähre Land zu bestimmen, speichert sie nicht und bildet keine Besucherprofile. Die Server stehen in Deutschland und Finnland. Ihre Sprachwahl und Ihre Eingaben im log p,h-Rechner speichert nur Ihr Browser. Der Hoster GitHub speichert aus Sicherheitsgründen die IP-Adressen der Besucher.</p>
     </footer>
   </div>
 </div>
@@ -618,6 +621,25 @@ button.copy:hover { text-decoration-thickness: 2px; color: var(--accent); }
       } else { fallback(); }
     });
   });
+})();
+</script>
+
+<script>
+/* Besucherzähler · GoatCounter, ohne Cookies und ohne fremdes Script */
+(function () {
+  var gc = 'https://coarappa.goatcounter.com';
+  if (navigator.webdriver || location.hostname !== 'coarappa.github.io') return;
+  var q = '?p=' + encodeURIComponent(location.pathname) +
+          '&s=' + encodeURIComponent(screen.width + ',' + screen.height + ',' + (window.devicePixelRatio || 1)) +
+          '&t=' + encodeURIComponent(document.title) + '&rnd=' + Math.random().toString(36).slice(2);
+  new Image().src = gc + '/count' + q;
+  fetch(gc + '/counter/TOTAL.json', { credentials: 'omit', referrerPolicy: 'no-referrer' })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (d) {
+      if (!d || d.count == null) return;
+      document.querySelectorAll('[data-gc-total]').forEach(function (el) { el.textContent = d.count; });
+    })
+    .catch(function () {});
 })();
 </script>
 
